@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Student Notes Manager</h1>
+
+<p>Welcome to your personal notes manager!</p>
+
+{% if user.is_authenticated %}
+    <p>Hello, {{ user.username }}!</p>
+    <p>You are successfully logged in.</p>
+
+    <a href="{% url 'add_note' %}">Add New Note</a>
+
+    <br><br>
+
+    <a href="{% url 'notes_list' %}">View My Notes</a>
+
+{% else %}
+    <p>Please login or register to manage your notes.</p>
+{% endif %}
+
+{% endblock %}

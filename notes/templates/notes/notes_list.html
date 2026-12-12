@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>My Notes</h2>
+
+{% for note in notes %}
+
+    <h3>
+        <a href="{% url 'note_detail' note.pk %}">
+            {{ note.title }}
+        </a>
+    </h3>
+    <p>Subject: {{ note.subject }}</p>
+    <p>{{ note.content }}</p>
+    {% if note.is_important %}
+        <p>Important</p>
+    {% endif %}
+
+    <hr>
+
+{% empty %}
+    <p>You haven't created any notes yet.</p>
+{% endfor %}
+{% endblock %}
