@@ -1,25 +1,66 @@
-{% extends 'base.html' %}
+    {% extends 'base.html' %}
 
-{% block content %}
+    {% block content %}
 
-<h2>My Notes</h2>
+    <h2>My Notes</h2>
+    <form method="GET">
 
-{% for note in notes %}
+        <input
+            type="text"
+            name="search"
+            placeholder="Search notes by title..."
+            value="{{ search_query|default:'' }}"
+        >
 
-    <h3>
-        <a href="{% url 'note_detail' note.pk %}">
-            {{ note.title }}
-        </a>
-    </h3>
-    <p>Subject: {{ note.subject }}</p>
-    <p>{{ note.content }}</p>
-    {% if note.is_important %}
-        <p>Important</p>
-    {% endif %}
+        <select name="subject">
+            <option value="">All Subjects</option>
 
-    <hr>
+            {% for value, label in subject_choices %}
+                <option value="{{ value }}"
+                    {% if subject_filter == value %}selected{% endif %}>
+                    {{ label }}
+                </option>
+            {% endfor %}
 
-{% empty %}
-    <p>You haven't created any notes yet.</p>
-{% endfor %}
-{% endblock %}
+        </select>
+
+        <button type="submit">Search / Filter</button>
+
+    </form>
+
+    {% for note in notes %}
+
+        <h3>
+            <a href="{% url 'note_detail' note.pk %}">
+                {{ note.title }}
+            </a>
+        </h3>
+        <p>Subject: {{ note.subject }}</p>
+        <p>{{ note.content }}</p>
+        {% if note.is_important %}
+            <p>Important</p>
+        {% endif %}
+
+        <hr>
+
+    {% empty %}
+        <p>You haven't created any notes yet.</p>
+    {% endfor %}
+    <div>
+
+        {% if page_obj.has_previous %}
+            <a href="{% querystring page=1 %}">First</a>
+            <a href="{% querystring page=page_obj.previous_page_number %}">Previous</a>
+        {% endif %}
+
+        <span>
+            Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+        </span>
+
+        {% if page_obj.has_next %}
+            <a href="{% querystring page=page_obj.next_page_number %}">Next</a>
+            <a href="{% querystring page=page_obj.paginator.num_pages %}">Last</a>
+        {% endif %}
+
+    </div>
+    {% endblock %}
